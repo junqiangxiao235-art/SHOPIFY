@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVELORA — Safari Lodge</title>
+<meta name="description" content="A fictional safari lodge investment concept in the Southern Plains.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.css">
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url("assets/fonts/cormorantgaramond.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Krona One";src:url("assets/fonts/kronaone.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Syncopate;src:url("assets/fonts/syncopate.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --dark:#120c07;--deep:#29190c;--stage:#edd9cf;--cream:#f0e2d4;
+  --ember:#c9926a;--clay:#6d4638;--ink:#1c120a;--sand:#c09272;--brown:#3a2618;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --label:"Krona One",Arial,sans-serif;--wide:Syncopate,Arial,sans-serif;
+  --u:min(100vw / 1440,100vh / 900);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:0}
+body{background:var(--dark);color:var(--cream);font-family:var(--serif);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid;outline-offset:6px}
+picture,img,canvas{display:block}
+.lbl{font-family:var(--label);text-transform:uppercase;letter-spacing:.06em}
+.hero-scroll-area{height:400vh;position:relative;background:var(--sand);isolation:isolate}
+.hero-w{position:sticky;top:0;height:100vh;overflow:hidden;z-index:1;background:var(--deep);transform-origin:50% 50%}
+.hero-image,.hero-video,.hero-s,.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-image{object-fit:cover;object-position:50% 38%;display:block}
+.hero-s{overflow:hidden}
+.hero-s::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,12,7,.62),rgba(18,12,7,.38) 26%,transparent 52%);pointer-events:none}
+.nav{position:absolute;top:calc(30 * var(--u));inset-inline:0;height:calc(40 * var(--u));
+  padding:0 calc(36 * var(--u)) 0 calc(28 * var(--u));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  font-size:max(11px,calc(13 * var(--u)));position:absolute;z-index:1}
+.nav-left,.nav-right{display:flex;align-items:center}
+.nav-left{gap:calc(42 * var(--u))}
+.nav-right{justify-content:flex-end;gap:calc(26 * var(--u))}
+.menu{display:inline-flex;align-items:center;gap:calc(14 * var(--u));min-height:24px}
+.burger{border-block:calc(2 * var(--u)) solid;display:block;width:calc(30 * var(--u));height:calc(17 * var(--u))}
+.logo{font:700 max(11px,calc(30 * var(--u)))/1 var(--wide);letter-spacing:.01em;min-height:24px;display:grid;place-items:center;white-space:nowrap}
+.consultation{display:grid;place-items:center;height:max(24px,calc(35 * var(--u)));padding:0 calc(22 * var(--u));border-radius:999px;
+  background:var(--ember);font-size:max(11px,calc(12.5 * var(--u)));white-space:nowrap}
+.investment{margin:0;position:absolute;left:calc(52 * var(--u));top:calc(132 * var(--u));
+  font-size:max(11px,calc(22 * var(--u)));letter-spacing:.09em}
+.wordmark-w{position:absolute;left:50%;translate:-50% 0;bottom:max(calc(176 * var(--u)),8px);width:calc(980 * var(--u));
+  height:calc(182 * var(--u));margin:0;filter:drop-shadow(0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(10,6,3,.55))}
+.wordmark{position:absolute;inset:0;width:100%;height:100%}
+.wordmark-text{position:absolute;inset:0;display:grid;place-items:center;color:var(--cream);
+  font:700 calc(111 * var(--u))/1 var(--wide);letter-spacing:-.075em}
+.wordmark-ready .wordmark-text{opacity:0}
+.badge{position:absolute;display:grid;place-items:center;text-align:center;left:calc(50% - 58 * var(--u));
+  bottom:max(calc(372 * var(--u)),calc(18px + 182 * var(--u)));width:calc(146 * var(--u));aspect-ratio:1;
+  border:max(1px,calc(1.5 * var(--u))) solid rgba(240,226,212,.9);border-radius:50%;
+  font-size:max(11px,calc(12 * var(--u)));line-height:1.35}
+.hero-info{position:absolute;left:calc(425 * var(--u));right:calc(10 * var(--u));bottom:calc(52 * var(--u));
+  display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;text-align:center}
+.hero-info li{position:relative;font-size:max(11px,calc(13.5 * var(--u)));line-height:1.45}
+.hero-info li+li::before{content:"";position:absolute;left:0;top:calc(-6 * var(--u));bottom:calc(-6 * var(--u));
+  width:max(1px,calc(1.5 * var(--u)));background:var(--cream)}
+.hero-info small{display:block;font-size:max(11px,calc(9.5 * var(--u)));letter-spacing:.08em;opacity:.9;margin-top:.18em}
+.intro-bg,.intro-over{position:absolute;top:200vh;left:0;width:100%;height:200vh;pointer-events:none}
+.intro-bg{z-index:0}
+.intro-over{z-index:2}
+.prologue{height:118vh;background:var(--dark);position:relative;z-index:3;overflow:hidden}
+.quote{position:absolute;top:calc(110 * var(--u));right:calc(52 * var(--u));width:calc(600 * var(--u));margin:0;
+  font:600 calc(47 * var(--u))/1.03 var(--serif);letter-spacing:-.005em;text-transform:uppercase;text-align:right}
+.dots{font-size:max(11px,calc(11.5 * var(--u)));white-space:nowrap;display:flex;align-items:center;gap:14px;margin:0}
+.dots::before,.dots::after{content:"• • •"}
+.prologue-label{position:absolute;bottom:calc(30 * var(--u));left:50%;translate:-50% 0}
+.band-strip{position:relative;height:26vh;background:var(--dark)}
+.band-fallback{position:absolute;inset:0;background:linear-gradient(var(--dark),var(--stage))}
+.has-band .band-fallback{visibility:hidden}
+.why{background:var(--stage);color:var(--ink);height:300vh}
+.why-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.why-frame{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(1440 * var(--u));height:calc(790 * var(--u))}
+.why-title{position:absolute;z-index:1;left:calc(215 * var(--u));top:calc(400 * var(--u));transform-origin:40% 60%}
+.why-title .dots{margin-left:calc(172 * var(--u));color:var(--brown)}
+.why-title h2{margin:calc(28 * var(--u)) 0 0;font:600 calc(90 * var(--u))/.74 var(--serif);
+  letter-spacing:-.012em;text-transform:uppercase;white-space:nowrap}
+.why-title h2 span{display:block;margin-top:.13em;margin-left:calc(107 * var(--u))}
+.why-card{background-color:var(--clay);background-image:var(--cards);background-size:204% 204%;
+  box-shadow:0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(60,35,15,.22);display:block;position:absolute}
+.c1{left:calc(628 * var(--u));top:calc(93 * var(--u));width:calc(408 * var(--u));height:calc(275 * var(--u));background-position:1% 1%;z-index:3}
+.c2{left:calc(1050 * var(--u));top:calc(143 * var(--u));width:calc(275 * var(--u));height:calc(182 * var(--u));background-position:99% 1%;z-index:2}
+.c3{left:calc(964 * var(--u));top:calc(340 * var(--u));width:calc(409 * var(--u));height:calc(203 * var(--u));background-position:1% 99%;z-index:2}
+.card-arrow{position:absolute;right:calc(14 * var(--u));bottom:calc(14 * var(--u));width:max(24px,calc(36 * var(--u)));aspect-ratio:1;
+  border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff}
+.card-arrow::before{content:"";width:23%;aspect-ratio:1;border-top:1.5px solid;border-right:1.5px solid;rotate:45deg;translate:-12% 0}
+.sound{position:fixed;z-index:5;left:calc(18 * var(--u));bottom:calc(22 * var(--u));display:flex;align-items:center;justify-content:center;
+  gap:max(2px,calc(2 * var(--u)));width:max(28px,calc(27 * var(--u)));height:max(28px,calc(27 * var(--u)));
+  color:var(--cream);background:none;border:0;padding:5px;cursor:pointer}
+.sound.on-cream{color:var(--ink)}
+.sound span{background:currentColor;width:max(2px,calc(2 * var(--u)));height:100%;animation:eq 1s ease-in-out infinite alternate;transform-origin:center}
+.sound span:nth-child(2){animation-delay:-.3s}.sound span:nth-child(3){animation-delay:-.6s}
+.sound span:nth-child(4){animation-delay:-.15s}.sound span:nth-child(5){animation-delay:-.45s}
+.sound.off span{animation-play-state:paused}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.gallery{background:var(--stage);border:0;padding:12px;color:var(--ink);width:min(85vw,720px)}
+.gallery::backdrop{background:rgba(18,12,7,.72)}
+.gallery-art{width:100%;aspect-ratio:1.33;background-image:var(--cards);background-size:204% 204%;background-color:var(--clay)}
+.gallery button{background:transparent;border:1px solid var(--ink);min-height:32px;margin-top:10px;padding:3px 10px;font:11px var(--label);cursor:pointer}
+@media(max-width:991px){
+  :root{--u:calc(100vw / 390)}
+  .hero-scroll-area{height:200vh}.hero-video,.intro-bg{display:none}
+  .intro-over{top:100vh;height:100vh}
+  .nav{top:calc(20 * var(--u));padding:0 calc(14 * var(--u))}
+  .nav .about,.nav .language,.menu-word{display:none}
+  .logo{font-size:max(11px,calc(17 * var(--u)))}
+  .consultation{padding:0 calc(8 * var(--u));font-size:10px}
+  .investment{top:calc(78 * var(--u));left:calc(16 * var(--u));font-size:max(11px,calc(13 * var(--u)))}
+  .wordmark-w{width:calc(358 * var(--u));height:calc(70 * var(--u));bottom:calc(34px + 92 * var(--u))}
+  .wordmark-text{font-size:calc(42 * var(--u))}
+  .badge{width:calc(100 * var(--u));left:calc(50% - 50 * var(--u));top:calc(128 * var(--u));bottom:auto}
+  .hero-info{left:calc(12 * var(--u));right:calc(12 * var(--u));bottom:34px;letter-spacing:.015em}
+  .hero-info li{padding:0 .16em}
+  .hero-info small{letter-spacing:.01em}
+  .sound{left:auto;right:max(10px,calc(12 * var(--u)));bottom:10px}
+  .prologue{height:auto;min-height:0;padding:calc(70 * var(--u)) 0 calc(330 * var(--u))}
+  .quote{position:relative;top:auto;right:auto;width:auto;margin:0 calc(24 * var(--u));font-size:max(19px,calc(25 * var(--u)));text-align:right}
+  .band-strip{height:16vh}
+  .why{height:auto}
+  .why-sticky{position:relative;height:auto}
+  .why-frame{width:auto;height:auto;position:relative;inset:auto;translate:none;padding:calc(76 * var(--u)) calc(20 * var(--u)) calc(106 * var(--u))}
+  .why-title{position:relative;inset:auto;margin:0 0 calc(38 * var(--u))}
+  .why-title .dots{margin-left:calc(10 * var(--u))}
+  .why-title h2{font-size:calc(47 * var(--u));margin-top:calc(22 * var(--u))}
+  .why-title h2 span{margin-left:calc(22 * var(--u))}
+  .why-card{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:3 / 2;margin-top:calc(14 * var(--u))}
+  .c2{width:78%;margin-left:auto}
+}
+@media(max-width:991px) and (orientation:landscape){
+  :root{--u:calc(100vh / 390)}
+  .wordmark-w{left:calc(18 * var(--u));translate:none;width:calc(330 * var(--u));height:calc(46 * var(--u));bottom:82px}
+  .badge{left:auto;right:calc(18 * var(--u));top:calc(68 * var(--u));width:calc(80 * var(--u))}
+  .investment{top:calc(62 * var(--u))}
+  .why-frame{max-width:660px;margin:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .sound span{animation:none}
+  .sound span:nth-child(odd){transform:scaleY(.5)}
+  .hero-scroll-area,.why{height:auto}
+  .hero-w,.why-sticky{position:relative}
+  .intro-bg{display:none}
+  .intro-over{position:relative;top:auto;height:85vh}
+}
+</style>
+</head>
+<body>
+<main id="top">
+  <section class="hero-scroll-area" aria-label="Avelora investment project">
+    <div class="intro-bg" aria-hidden="true"><canvas class="scene"></canvas></div>
+    <div class="hero-w">
+      <img class="hero-image" alt="">
+      <canvas class="hero-video" aria-hidden="true"></canvas>
+      <div class="hero-s">
+        <nav class="nav lbl" aria-label="Main navigation">
+          <div class="nav-left"><a class="menu magnetic" href="#prologue" aria-label="Menu"><span class="burger" aria-hidden="true"></span><span class="menu-word">Menu</span></a><a class="about" href="#prologue">About</a></div>
+          <a class="logo" href="#top">AVELORA</a>
+          <div class="nav-right"><span class="language" lang="en" aria-label="English">EN</span><a class="consultation magnetic" href="#prologue">Consultation</a></div>
+        </nav>
+        <p class="investment lbl">Investment project</p>
+        <h1 class="wordmark-w"><span class="wordmark-text">AVELORA</span><canvas class="wordmark" aria-hidden="true"></canvas></h1>
+        <a class="badge lbl magnetic" href="#prologue"><span>Invest in<br>AVELORA</span></a>
+        <ul class="hero-info lbl">
+          <li>Private lodge<small>Southern plains</small></li>
+          <li>Long-term value<small>Sustainable stays</small></li>
+          <li>Exclusive access<small>Limited ownership</small></li>
+        </ul>
+      </div>
+    </div>
+    <div class="intro-over" aria-hidden="true"><canvas class="scene"></canvas></div>
+  </section>
+  <section class="prologue" id="prologue" aria-label="Prologue">
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <blockquote class="quote">Where the plains stretch gold to the edge of the sky and the night fire gathers old stories, Avelora opens a door to the wild that never closes</blockquote>
+    <p class="dots lbl prologue-label">Prologue</p>
+  </section>
+  <div class="band-strip" aria-hidden="true"><div class="band-fallback"></div><canvas class="scene"></canvas></div>
+  <section class="why" id="why" aria-labelledby="why-heading">
+    <div class="why-sticky">
+      <canvas class="scene" aria-hidden="true"></canvas>
+      <div class="why-frame">
+        <div class="why-title"><p class="dots lbl">Uniqueness</p><h2 id="why-heading">Why Avelora<span>Captivates</span></h2></div>
+        <a class="why-card c1" aria-label="Canvas suite"><span class="card-arrow" aria-hidden="true"></span></a>
+        <a class="why-card c2" aria-label="Open-air bath"><span class="card-arrow" aria-hidden="true"></span></a>
+        <a class="why-card c3" aria-label="Fire lounge"><span class="card-arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<button class="sound" type="button" aria-label="Pause sound indicator animation" aria-pressed="false"><span></span><span></span><span></span><span></span><span></span></button>
+<dialog class="gallery" aria-label="Lodge photograph"><div class="gallery-art"></div><button type="button">Close</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
+<script>
+'use strict';
+const BP = 992;
+const desktop = innerWidth >= BP;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const durS = .4;
+const durL = 1.2;
+const stagger = .1;
+const delayReveal = .2;
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const brand = $('.logo').textContent.trim();
+const mediaRoot = 'assets/media/';
+const files = {
+  dolly: 'dolly.mp4', herd: 'herd.mp4', grow: 'grow.mp4', egrets: 'egrets.mp4',
+  plate: 'plate.webp', acacia: 'acacia.webp', hills: 'hills.webp', ridge: 'ridge.webp',
+  huts: 'huts.webp', cloud: 'cloud.webp', cards: 'cards.webp'
+};
+const imageURL = key => mediaRoot + files[key];
+const poster = $('.hero-image');
+poster.crossOrigin = 'anonymous';
+poster.fetchPriority = 'high';
+poster.src = imageURL('plate');
+document.documentElement.style.setProperty('--cards', 'url("' + imageURL('cards') + '")');
+
+const palette = { dark: '#120c07', stage: '#edd9cf', cream: '#f0e2d4', sand: '#c09272', ink: '#29190c' };
+const canAnimate = !reduced && !!(window.gsap && window.ScrollTrigger && window.CustomEase && window.SplitText);
+const sources = new Map();
+function loadSource(layer) {
+  if (layer.el) return layer.el;
+  if (sources.has(layer.src)) return sources.get(layer.src).element;
+  const video = layer.type === 'video';
+  const element = video ? document.createElement('video') : new Image();
+  element.crossOrigin = 'anonymous';
+  if (video) {
+    element.muted = true;
+    element.playsInline = true;
+    element.preload = 'auto';
+    element.loop = layer.loop !== false;
+    if (reduced && layer.src === 'grow') {
+      element.addEventListener('loadedmetadata', () => { element.currentTime = Math.max(0, element.duration - .15); }, {once:true});
+    }
+  }
+  element.src = video ? mediaRoot + files[layer.src] : imageURL(layer.src);
+  sources.set(layer.src, { element, viewers: new Set() });
+  return element;
+}
+
+function setPlayback(key, viewer, active) {
+  const record = sources.get(key);
+  if (!record || reduced) return;
+  if (active) record.viewers.add(viewer);
+  else record.viewers.delete(viewer);
+  if (!record.viewers.size) record.element.pause();
+  else if (record.element.paused && !record.element.ended) record.element.play().catch(() => {});
+}
+
+const vertexSource = `
+attribute vec2 position;
+void main() { gl_Position = vec4(position, 0., 1.); }
+`;
+const fragmentSource = `
+precision highp float;
+uniform sampler2D tex;
+uniform vec4 rect, sampleRect, levels, backdrop, ink;
+uniform vec2 grid, texel, flipped, widths;
+uniform float cut, fade;
+bool usable(vec4 pixel) {
+  return pixel.a >= .01 && max(pixel.r,max(pixel.g,pixel.b)) >= cut;
+}
+void main() {
+  vec2 local = (gl_FragCoord.xy - rect.xy) / rect.zw;
+  if (any(lessThan(local,vec2(0.))) || any(greaterThanEqual(local,vec2(1.)))) discard;
+  local.y = 1. - local.y;
+  vec2 cell = local * grid;
+  vec2 centre = (floor(cell) + .5) / grid;
+  centre = mix(centre,1. - centre,flipped);
+  vec2 uv = sampleRect.xy + centre * sampleRect.zw;
+  vec4 pixel = texture2D(tex,uv);
+  if (!usable(pixel) || levels.x > 255. || abs(levels.y - levels.x) < .01) discard;
+  for (int x=-1; x<=1; ++x) {
+    for (int y=-1; y<=1; ++y) {
+      if (!usable(texture2D(tex,uv + vec2(float(x),float(y)) * texel))) discard;
+    }
+  }
+  vec3 tone = clamp((pow(pixel.rgb,vec3(levels.z)) * 255. - levels.x) / (levels.y - levels.x),0.,1.);
+  float brightness = dot(tone,vec3(.333333333)) * pixel.a;
+  if (fade > 0.) brightness = mix(brightness,1.,1. - smoothstep(0.,fade,1. - local.y));
+  float width = mix(widths.y,widths.x,brightness);
+  gl_FragColor = (brightness > levels.w || abs(fract(cell.x) - .5) >= width * .5) ? backdrop : ink;
+}
+`;
+const defaults = {
+  x: 0, y: 0, width: '100%', height: '100%', blackPoint: 0, whitePoint: 255,
+  gamma: 1, threshold: 255, xSquares: 100, ySquares: 100, minSquareWidth: -.02,
+  maxSquareWidth: 1.02, bgOpacity: 1, fillOpacity: 1
+};
+function color(hex, opacity) {
+  const integer = parseInt(hex.slice(1), 16);
+  return [((integer >> 16) & 255) / 255, ((integer >> 8) & 255) / 255, (integer & 255) / 255, opacity];
+}
+function length(value, dimension, cssWidth) {
+  if (typeof value === 'number') return value;
+  const amount = parseFloat(value);
+  return value.endsWith('vw') ? amount * cssWidth / 100 : value.endsWith('%') ? amount * dimension / 100 : amount;
+}
+
+function slatCanvas(canvas, layers, colors) {
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
+  if (!gl) return null;
+  function shader(type, source) {
+    const item = gl.createShader(type);
+    gl.shaderSource(item, source);
+    gl.compileShader(item);
+    if (!gl.getShaderParameter(item, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(item));
+    return item;
+  }
+  const program = gl.createProgram();
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, vertexSource));
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragmentSource));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const positions = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, positions);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const attribute = gl.getAttribLocation(program, 'position');
+  gl.enableVertexAttribArray(attribute);
+  gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const names = ['rect','sampleRect','levels','backdrop','ink','grid','texel','flipped','widths','cut','fade'];
+  const u = Object.fromEntries(names.map(name => [name, gl.getUniformLocation(program, name)]));
+  const ping = [document.createElement('canvas'), document.createElement('canvas')];
+  const downsampled = document.createElement('canvas');
+  const ctx = downsampled.getContext('2d');
+  const states = layers.map(layer => {
+    const source = loadSource(layer);
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    return {layer, source, texture, frame: NaN};
+  });
+
+  function average(source, width, height, targetWidth, targetHeight) {
+    let current = source;
+    let pass = 0;
+    while (width > targetWidth * 2 || height > targetHeight * 2) {
+      const scratch = ping[pass++ % 2];
+      scratch.width = Math.max(targetWidth, Math.ceil(width / 2));
+      scratch.height = Math.max(targetHeight, Math.ceil(height / 2));
+      const destination = scratch.getContext('2d');
+      destination.imageSmoothingQuality = 'high';
+      destination.fillStyle = '#000';
+      destination.fillRect(0, 0, scratch.width, scratch.height);
+      destination.drawImage(current, 0, 0, scratch.width, scratch.height);
+      current = scratch;
+      width = scratch.width;
+      height = scratch.height;
+    }
+    downsampled.width = targetWidth;
+    downsampled.height = targetHeight;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, targetWidth, targetHeight);
+    ctx.drawImage(current, 0, 0, targetWidth, targetHeight);
+  }
+
+  let active = false;
+  let raf = 0;
+  let cssWidth = 0;
+  let cssHeight = 0;
+  let ratio = 1;
+  const movies = [...new Set(layers.filter(layer => layer.type === 'video').map(layer => layer.src))];
+  const callbacks = new Set();
+  function draw() {
+    raf = 0;
+    if ((!active && !reduced) || !cssWidth || !cssHeight || gl.isContextLost()) return;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    for (const state of states) {
+      const { layer, source, texture } = state;
+      const video = layer.type === 'video';
+      const sw = source.videoWidth || source.naturalWidth || source.width;
+      const sh = source.videoHeight || source.naturalHeight || source.height;
+      if (!sw || !sh || (video && source.readyState < 2) || state.failed) continue;
+      const c = layer.config;
+      const frame = video ? source.currentTime : 0;
+      const tw = c.xSquares * 3;
+      const th = c.ySquares * 3;
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      if (state.frame !== frame) {
+        try {
+          average(source, sw, sh, tw, th);
+          gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,downsampled);
+          state.frame = frame;
+        } catch (error) {
+          state.failed = true;
+          console.warn('Slat texture unavailable:', layer.src || 'canvas', error);
+          continue;
+        }
+      }
+      const x = length(c.x,cssWidth,cssWidth) * ratio;
+      const y = length(c.y,cssHeight,cssWidth) * ratio;
+      const w = length(c.width,cssWidth,cssWidth) * ratio;
+      const h = length(c.height,cssHeight,cssWidth) * ratio;
+      if (w <= 0 || h <= 0 || x >= canvas.width || x + w <= 0) continue;
+      gl.uniform4f(u.rect,x,canvas.height-y-h,w,h);
+      gl.uniform4fv(u.sampleRect,layer.uv || [0,0,1,1]);
+      gl.uniform4f(u.levels,c.blackPoint,c.whitePoint,c.gamma,c.threshold/255);
+      gl.uniform4fv(u.backdrop,color(colors.bg,c.bgOpacity));
+      gl.uniform4fv(u.ink,color(colors.fill,c.fillOpacity));
+      gl.uniform2f(u.grid,c.xSquares,c.ySquares);
+      gl.uniform2f(u.texel,1/tw,1/th);
+      gl.uniform2f(u.flipped,layer.flipX ? 1 : 0,layer.flipY ? 1 : 0);
+      gl.uniform2f(u.widths,c.minSquareWidth,c.maxSquareWidth);
+      gl.uniform1f(u.cut,layer.cut ?? (video ? .01 : .035));
+      gl.uniform1f(u.fade,layer.fade || 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+    if (active && !reduced) requestDraw();
+  }
+  function requestDraw() { if (!raf) raf = requestAnimationFrame(draw); }
+  function resize() {
+    cssWidth = canvas.clientWidth;
+    cssHeight = canvas.clientHeight;
+    ratio = Math.min(devicePixelRatio || 1, 1.5, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) / Math.max(1,cssWidth,cssHeight));
+    canvas.width = Math.max(1,Math.round(cssWidth * ratio));
+    canvas.height = Math.max(1,Math.round(cssHeight * ratio));
+    requestDraw();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    active = entry.isIntersecting;
+    movies.forEach(key => setPlayback(key,canvas,active));
+    callbacks.forEach(callback => callback(active));
+    if (active) requestDraw();
+  }, {rootMargin:'20% 0px 20% 0px'}).observe(canvas);
+  for (const {source,layer} of states) {
+    source.addEventListener(layer.type === 'video' ? 'loadeddata' : 'load',requestDraw);
+    if (layer.type === 'video' && reduced) source.addEventListener('seeked',requestDraw);
+  }
+  resize();
+  return { onVisibility(callback) { callbacks.add(callback); callback(active); }, requestDraw };
+}
+
+function layer(type, src, bounds, options = {}) {
+  const [x,y,width,height] = bounds;
+  const {flipX,flipY,loop,cut,fade,uv,el,...config} = options;
+  return {type,src,flipX,flipY,loop,cut,fade,uv,el,config:{...defaults,x,y,width,height,...config}};
+}
+const percent = values => values.map(value => value + '%');
+function seeded(seed) {
+  return () => (seed = seed * 16807 % 2147483647) / 2147483647;
+}
+function makeWordmark(cols) {
+  const artwork = document.createElement('canvas');
+  artwork.width = 2400;
+  artwork.height = 440;
+  const paint = artwork.getContext('2d', {willReadFrequently:true});
+  paint.fillStyle = '#000';
+  paint.fillRect(0,0,2400,440);
+  paint.font = '700 300px Syncopate';
+  const measure = paint.measureText(brand).width;
+  paint.save();
+  paint.translate(24,352);
+  paint.scale(2352/measure,1.08);
+  paint.fillStyle = '#fff';
+  paint.fillText(brand,0,0);
+  paint.restore();
+  const pixels = paint.getImageData(0,0,2400,440);
+  const random = seeded(7);
+  const bar = artwork.width / cols;
+  for (let i=0; i<cols; i++) {
+    const left = Math.floor(i * bar);
+    const right = Math.floor((i + 1) * bar);
+    const gain = .7 + random() * .2;
+    let top = 440;
+    let bottom = -1;
+    for (let y=0; y<440; y++) {
+      for (let x=left; x<right; x++) {
+        const offset = (y * 2400 + x) * 4;
+        if (pixels.data[offset] > 35) { top = Math.min(top,y); bottom = Math.max(bottom,y); }
+        const tone = Math.round(pixels.data[offset] * gain);
+        pixels.data[offset] = pixels.data[offset+1] = pixels.data[offset+2] = tone;
+      }
+    }
+    paint.putImageData(pixels,0,0,left,0,right-left,440);
+    if (bottom >= 0) {
+      const up = random() * random() * 60;
+      const down = random() * random() * 90;
+      const tone = Math.round(gain * 255);
+      paint.fillStyle = 'rgb(' + tone + ',' + tone + ',' + tone + ')';
+      paint.fillRect(left + bar * .33,top - up,bar * .34,up);
+      paint.fillRect(left + bar * .33,bottom + 1,bar * .34,down);
+    }
+  }
+  return artwork;
+}
+function bandArtwork() {
+  const art = document.createElement('canvas');
+  art.width = 600;
+  art.height = 200;
+  const paint = art.getContext('2d');
+  const random = seeded(11);
+  for (let x=0; x<600; x++) {
+    const lift = .5 + .3 * Math.sin(x / 600 * 2.2 * Math.PI + 1.3) + random() * .12;
+    const fill = paint.createLinearGradient(0,0,0,200);
+    fill.addColorStop(0,'rgb(4,4,4)');
+    fill.addColorStop(.6 - lift * .4,'rgb(60,60,60)');
+    fill.addColorStop(1,'#fff');
+    paint.fillStyle = fill;
+    paint.fillRect(x,0,1,200);
+  }
+  return art;
+}
+
+function initScrollVideo() {
+  if (!desktop || !canAnimate) return;
+  const canvas = $('.hero-video');
+  const paint = canvas.getContext('2d');
+  const sample = document.createElement('canvas');
+  sample.width = 1280;
+  sample.height = 720;
+  const samplePaint = sample.getContext('2d');
+  const movie = loadSource({type:'video',src:'dolly',loop:false});
+  const frames = new Map();
+  const pending = new Set();
+  const position = {f:0};
+  let drawVersion = 0;
+  let shown = -1;
+  function nearest(wanted) {
+    for (let offset=0; offset<120; offset++) {
+      if (frames.has(wanted-offset)) return wanted-offset;
+      if (frames.has(wanted+offset)) return wanted+offset;
+    }
+    return -1;
+  }
+  function cover(source, x, y, w, h) {
+    const scale = Math.max(canvas.width / w,canvas.height / h);
+    const width = canvas.width / scale;
+    const height = canvas.height / scale;
+    paint.drawImage(source,x + (w-width)/2,y + (h-height)/2,width,height,0,0,canvas.width,canvas.height);
+  }
+  async function draw(force = false) {
+    const frame = nearest(Math.round(position.f));
+    if (frame === shown && !force) return;
+    const version = ++drawVersion;
+    if (frame < 0) {
+      if (poster.complete && poster.naturalWidth) {
+        const {naturalWidth:w,naturalHeight:h} = poster;
+        cover(poster,0,0,w,h);
+      }
+      return;
+    }
+    const bitmap = await createImageBitmap(frames.get(frame));
+    if (version === drawVersion) {
+      cover(bitmap,0,0,bitmap.width,bitmap.height);
+      shown = frame;
+    }
+    bitmap.close();
+  }
+  function resize() {
+    const ratio = Math.min(devicePixelRatio || 1,2);
+    canvas.width = Math.max(1,Math.round(canvas.clientWidth * ratio));
+    canvas.height = Math.max(1,Math.round(canvas.clientHeight * ratio));
+    draw(true);
+  }
+  new ResizeObserver(resize).observe(canvas);
+  poster.addEventListener('load',() => draw(true),{once:true});
+  function capture(n) {
+    if (frames.has(n) || pending.has(n) || movie.readyState < 2) return;
+    pending.add(n);
+    samplePaint.drawImage(movie,0,0,1280,720);
+    sample.toBlob(blob => {
+      pending.delete(n);
+      if (!blob) return;
+      frames.set(n,blob);
+      canvas.dataset.cachedFrames = frames.size;
+      draw();
+    },'image/jpeg',.9);
+  }
+  const frameIndex = time => Math.min(119,Math.max(0,Math.round(time * 24)));
+  let frameCallback;
+  if ('requestVideoFrameCallback' in movie) {
+    function onFrame(_,data) {
+      capture(frameIndex(data.mediaTime));
+      if (!movie.ended) frameCallback = movie.requestVideoFrameCallback(onFrame);
+    }
+    frameCallback = movie.requestVideoFrameCallback(onFrame);
+  } else {
+    movie.addEventListener('timeupdate',() => {
+      if (!movie.paused) capture(frameIndex(movie.currentTime));
+    });
+  }
+  movie.addEventListener('loadeddata',() => capture(0),{once:true});
+  movie.addEventListener('ended',async () => {
+    if (frameCallback !== undefined) movie.cancelVideoFrameCallback(frameCallback);
+    // Recover frames skipped while the browser presented the clip in real time.
+    for (let n = 0; n < 120; n++) {
+      if (frames.has(n) || pending.has(n)) continue;
+      await new Promise(resolve => {
+        movie.addEventListener('seeked',resolve,{once:true});
+        movie.currentTime = (n + .25) / 24;
+      });
+      capture(n);
+    }
+  },{once:true});
+  movie.play().catch(() => {});
+  gsap.to(position,{f:119,snap:'f',ease:'none',onUpdate:draw,
+    scrollTrigger:{trigger:'.hero-scroll-area',start:'top top',end:'75% bottom',scrub:.25}});
+}
+
+function initHeroMotion() {
+  const cols = desktop ? 240 : 150;
+  const mark = layer('canvas',null,percent([0,0,100,100]),{
+    el:makeWordmark(cols),xSquares:cols,ySquares:60,blackPoint:255,whitePoint:canAnimate ? 255.5 : 0,bgOpacity:0,cut:.085
+  });
+  const scene = slatCanvas($('.wordmark'),[mark],{bg:palette.dark,fill:palette.cream});
+  if (scene) {
+    $('.wordmark-w').classList.add('wordmark-ready');
+    if (canAnimate) gsap.to(mark.config,{whitePoint:0,duration:1.6,delay:.35,ease:'Out'});
+  }
+  if (!canAnimate) return;
+  const area = '.hero-scroll-area';
+  gsap.from('.nav a,.nav .language,.hero-info li',{yPercent:60,opacity:0,duration:durL,delay:.3,stagger,ease:'Out'});
+  gsap.from('.badge',{scale:0,rotation:-25,opacity:0,duration:durL,delay:.5,ease:'Out'});
+  gsap.to(['.investment','.wordmark-w'],{
+    yPercent:desktop ? -100 : -60,scale:desktop ? .5 : 1,opacity:0,ease:'none',
+    scrollTrigger:{trigger:area,start:'top top',end:desktop ? '50% bottom' : '55% bottom',scrub:.25}
+  });
+  gsap.timeline({scrollTrigger:{trigger:area,start:desktop ? '70% bottom' : '50% bottom',end:'bottom bottom',scrub:1}})
+    .to('.hero-w',{scale:desktop ? .3 : .55,ease:'Out',duration:1},0)
+    .to('.hero-s',{autoAlpha:0,ease:'none',duration:1/3},0);
+}
+
+function fly(scene,birds,seconds,delay = 0,repeatDelay = 2) {
+  if (!scene || !canAnimate) return;
+  const direction = birds.config.width;
+  const flight = gsap.fromTo(birds.config,
+    {x:typeof direction === 'string' ? '-' + direction : direction * -1},
+    {x:'100%',duration:seconds,ease:'none',delay,repeat:-1,repeatDelay,paused:true}
+  );
+  scene.onVisibility(active => active ? flight.play() : flight.pause());
+}
+
+function initScenes() {
+  const earth = {bg:palette.sand,fill:palette.dark};
+  const birdWidth = desktop ? 33.33 : 66.66;
+  const hills = layer('image','hills',percent([0,40,100,60]),{blackPoint:25,whitePoint:200,cut:.003});
+  const huts = layer('image','huts',percent([56,66,14,12]),{blackPoint:25,whitePoint:200});
+  const acacia = layer('image','acacia',percent([70,42,43.5,52]),{blackPoint:55,whitePoint:175,xSquares:150});
+  const herd = layer('video','herd',percent([0,72,72,32]),{blackPoint:15,xSquares:200,ySquares:150});
+  const cloud = layer('image','cloud',['5%','25%','65%','45vw'],{gamma:.55,blackPoint:25});
+  const introBirds = layer('video','egrets',[canAnimate ? '-' + birdWidth + '%' : '25%','30%',birdWidth + '%',birdWidth + 'vw'],
+    {blackPoint:255,whitePoint:0});
+  const over = slatCanvas($('.intro-over canvas'),[hills,huts,...(desktop ? [acacia] : []),herd,...(desktop ? [cloud] : []),introBirds],earth);
+  fly(over,introBirds,5,5,5);
+  if (desktop && !reduced) {
+    const ridge = layer('image','ridge',percent([0,45,100,60]));
+    const backCloud = layer('image','cloud',['30%',0,'65%','45vw'],{gamma:.55,flipX:true});
+    const backBirds = layer('video','egrets',['-33.33%',0,'33.33%','33.33vw'],{blackPoint:255,whitePoint:0});
+    const back = slatCanvas($('.intro-bg canvas'),[ridge,backCloud,backBirds],earth);
+    fly(back,backBirds,5,5,5);
+    if (canAnimate) gsap.to(backCloud.config,{x:'60%',ease:'none',scrollTrigger:{trigger:'.intro-bg',start:'top bottom',end:'bottom 50%',scrub:true}});
+  }
+  if (canAnimate) {
+    const drift = {trigger:'.intro-over',start:'50% bottom',end:'bottom top',scrub:true};
+    gsap.timeline({scrollTrigger:drift}).to(hills.config,{blackPoint:45,whitePoint:175,ease:'none'},0)
+      .to(huts.config,{blackPoint:75,whitePoint:150,ease:'none'},0);
+    if (desktop) gsap.to(cloud.config,{x:'-30%',ease:'none',scrollTrigger:{trigger:'.intro-over',start:'top bottom',end:'bottom 50%',scrub:true}});
+  }
+
+  const inverted = {blackPoint:200,whitePoint:25};
+  const tree = layer('video','grow',percent(desktop ? [-8,8,36,90] : [-22,52,70,48]),
+    {...inverted,loop:false,xSquares:125,ySquares:150});
+  const secondTree = layer('video','grow',percent(desktop ? [62,40,24,58] : [52,64,52,36]),
+    {...inverted,loop:false,flipX:true,xSquares:125,ySquares:150});
+  const giraffes = layer('video','herd',percent(desktop ? [8,52,50,38] : [-4,72,92,26]),
+    {...inverted,xSquares:200,ySquares:120});
+  const prologueBirds = layer('video','egrets',[canAnimate ? (desktop ? '-20%' : '-50%') : '37%',
+    desktop ? '39%' : '40%',desktop ? '20%' : '50%',desktop ? '20vw' : '50vw'],
+    {blackPoint:255,whitePoint:0,xSquares:140,ySquares:140});
+  const prologue = slatCanvas($('.prologue canvas'),[tree,secondTree,giraffes,prologueBirds],{bg:palette.dark,fill:palette.cream});
+  fly(prologue,prologueBirds,desktop ? 7 : 5);
+  const band = layer('canvas',null,percent([0,0,100,100]),{el:bandArtwork(),blackPoint:255,whitePoint:0,xSquares:150,ySquares:40,cut:0});
+  if (slatCanvas($('.band-strip canvas'),[band],{bg:palette.dark,fill:palette.stage})) $('.band-strip').classList.add('has-band');
+}
+
+function initWhy() {
+  const sticky = $('.why-sticky');
+  const why = $('#why');
+  const birds = layer('video','egrets',[0,0,0,0],{blackPoint:200,whitePoint:55,xSquares:140,ySquares:140,bgOpacity:0});
+  const trees = {blackPoint:30,whitePoint:235,gamma:.6,xSquares:170,ySquares:150,bgOpacity:0};
+  const upper = layer('image','acacia',[0,0,0,0],{...trees,flipX:true});
+  const lower = layer('image','acacia',[0,0,0,0],trees);
+  const layers = [birds,upper,lower];
+  const targets = layers.map(({config}) => ({blackPoint:config.blackPoint,whitePoint:config.whitePoint}));
+  function placeLayers() {
+    const bounds = [[130,102,317,316],[1110,35,300,452],[15,560,200,301]];
+    const mobile = [[52,0,46,18],[62,1,34,13],[2,86,30,12]];
+    const unit = Math.min(innerWidth/1440,innerHeight/900);
+    layers.forEach(({config},i) => {
+      const [x,y,width,height] = desktop
+        ? bounds[i].map((value,j) => (value * unit + (j===0 ? (innerWidth-1440*unit)/2 : j===1 ? (innerHeight-900*unit)/2 : 0)) * 100 / (j%2 ? innerHeight : innerWidth))
+        : mobile[i];
+      const values = {y:y+'%',width:width+'%',height:height+'%'};
+      if (!canAnimate || !config.width) values.x = x+'%';
+      Object.assign(config,values);
+      if (i && canAnimate) config.x = x+'%';
+    });
+  }
+  placeLayers();
+  addEventListener('resize',placeLayers);
+  if (canAnimate && desktop) layers.forEach(({config}) => Object.assign(config,{blackPoint:256,whitePoint:255}));
+  const scene = slatCanvas(sticky.querySelector('canvas'),layers,{bg:palette.stage,fill:palette.ink});
+  fly(scene,birds,7);
+  const sound = $('.sound');
+  function colorSound() {
+    const y = innerHeight - sound.getBoundingClientRect().height / 2 - 14;
+    const rect = why.getBoundingClientRect();
+    sound.classList.toggle('on-cream',rect.top < y && rect.bottom > y);
+  }
+  addEventListener('scroll',colorSound,{passive:true});
+  colorSound();
+
+  const cards = $$('.why-card');
+  if (!canAnimate) return;
+  if (desktop) {
+    gsap.from('.why-title',{scale:0,ease:'InOut',scrollTrigger:{trigger:why,start:'top 70%',end:'top -40%',scrub:true}});
+    const art = gsap.timeline({scrollTrigger:{trigger:why,start:'top 80%',end:'top -60%',scrub:true}});
+    layers.forEach(({config},i) => art.to(config,{...targets[i],ease:'none'},0));
+    const random = seeded(3);
+    const sign = () => random() > .5 ? 1 : -1;
+    const timeline = gsap.timeline({scrollTrigger:{trigger:why,start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}});
+    cards.forEach((card,i) => {
+      timeline.fromTo(card,{
+        x:() => innerWidth - (card.offsetLeft + (innerWidth - $('.why-frame').offsetWidth)/2) + 40,
+        xPercent:(10*random()+20)*sign(), yPercent:75+5*sign()+(i%2 ? -15 : 15),
+        rotation:(5*random()+5)*sign()
+      },{x:0,xPercent:0,yPercent:0,rotation:0,ease:'Out',duration:1},i*.45);
+    });
+    timeline.to({}, {duration:.35});
+  } else {
+    cards.forEach(card => gsap.from(card,{scale:0,rotationY:-90,rotation:-25,transformPerspective:1000,
+      ease:'Out',duration:durL,delay:delayReveal,scrollTrigger:{trigger:card,start:'top 94%',toggleActions:'play none none reset'}}));
+  }
+}
+
+function initText() {
+  if (!canAnimate) return;
+  function pop(element, start, delay) {
+    const parts = new SplitText(element,{type:'words'}).words;
+    const options = {scale:0,opacity:0,yPercent:i => [-150,75,-75,150][i%4],
+      duration:durL,delay,stagger:{amount:Math.max(durS/16, (parts.length-1)*.025),from:'random'},ease:'Out'};
+    if (start) options.scrollTrigger = {trigger:element,start,once:true};
+    gsap.from(parts,options);
+  }
+  pop($('.investment'),null,.25);
+  $$('.dots').forEach(element => pop(element,'top bottom',delayReveal));
+  const quote = new SplitText($('.quote'),{type:'chars,words'});
+  gsap.from(quote.chars,{opacity:.1,stagger,ease:'Out',scrollTrigger:{trigger:'.prologue',start:'top 75%',end:'bottom 60%',scrub:true}});
+}
+
+function initMagnetic() {
+  if (!canAnimate || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  $$('.magnetic').forEach(button => {
+    button.addEventListener('pointermove',event => {
+      const box = button.getBoundingClientRect();
+      const dx = event.clientX - box.left - box.width/2;
+      const dy = event.clientY - box.top - box.height/2;
+      gsap.to(button,{x:dx*.35,y:dy*.35,rotation:dx/Math.max(1,box.width/2)*4,duration:.6,ease:'power3.out',overwrite:true});
+    });
+    button.addEventListener('pointerleave',() =>
+      gsap.to(button,{x:0,y:0,rotation:0,duration:durL,ease:'elastic.out(1,.3)',overwrite:true}));
+  });
+}
+
+const sound = $('.sound');
+sound.addEventListener('click',() => {
+  const paused = sound.classList.toggle('off');
+  sound.setAttribute('aria-pressed',String(paused));
+  sound.setAttribute('aria-label',paused ? 'Resume sound indicator animation' : 'Pause sound indicator animation');
+});
+const gallery = $('.gallery');
+const art = $('.gallery-art');
+$$('.why-card').forEach((card,i) => {
+  card.href = '#why';
+  card.addEventListener('click',event => {
+    event.preventDefault();
+    art.style.backgroundPosition = ['1% 1%','99% 1%','1% 99%'][i];
+    gallery.setAttribute('aria-label',card.getAttribute('aria-label'));
+    gallery.showModal();
+  });
+});
+gallery.querySelector('button').addEventListener('click',() => gallery.close());
+
+function init() {
+  if (canAnimate) {
+    gsap.registerPlugin(ScrollTrigger,CustomEase,SplitText);
+    gsap.config({nullTargetWarn:false});
+    CustomEase.create('InOut','0.76,0,0.24,1');
+    CustomEase.create('Out','0.25,1,0.5,1');
+    CustomEase.create('In','0.5,0,0.75,0');
+    if (window.Lenis) {
+      const lenis = new Lenis({duration:1.2,smoothWheel:true,touchMultiplier:2,
+        easing:t => Math.min(1,1.001 - 2 ** (-10*t)),infinite:false,autoRaf:false});
+      lenis.on('scroll',ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t*1000));
+      gsap.ticker.lagSmoothing(0);
+      document.addEventListener('click',event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const target = $(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        lenis.scrollTo(target,{duration:1.6});
+      });
+    }
+  }
+  initScrollVideo();
+  initHeroMotion();
+  initScenes();
+  initWhy();
+  initText();
+  initMagnetic();
+  if (canAnimate) ScrollTrigger.refresh();
+}
+Promise.allSettled([
+  document.fonts.load('700 100px Syncopate'),
+  document.fonts.load('600 40px "Cormorant Garamond"'),
+  document.fonts.load('20px "Krona One"')
+]).then(init);
+addEventListener('resize',() => {
+  if ((innerWidth >= BP) !== desktop) location.reload();
+});
+</script>
+</body>
+</html>
