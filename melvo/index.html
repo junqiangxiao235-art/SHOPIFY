@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf4ec">
+<title>Melvo — Raw Honey</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;family=Playfair+Display:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#faf4ec;color:#2a2118}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#faf4ec;--bg3:#f2e6d3;--accent:#c79a67;--ink:#2a2118;--sub:#4a3d30;--mark:#ede3d4;--dark:#2b1f14;--light:#f6eee2;--c:1px;--s:1px;--fl:0px;--ft:0px;--jar-source:url("assets/honey-jar.webp");--sheet-1:url("assets/ingredients-1.webp");--sheet-2:url("assets/ingredients-2.webp")}
+body{font-family:Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;height:auto;user-select:none;-webkit-user-drag:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.stage{position:fixed;inset:0 0 auto;height:100vh;height:100svh;overflow:hidden;isolation:isolate;touch-action:none;background:var(--bg)}
+.top-nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:5px;padding:calc(28 * var(--c)) calc(42 * var(--c)) 0;font-size:max(12px,calc(17 * var(--c)));font-weight:400;letter-spacing:.01em;color:var(--ink);transition:color .5s}
+.top-nav.light{color:var(--light)}
+.top-nav a{position:relative;display:block;padding:6px 2px;line-height:1.1;white-space:nowrap}
+.top-nav a::after{content:"";position:absolute;left:2px;right:2px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.top-nav a:hover::after,.top-nav a:focus-visible::after{transform:scaleX(1)}
+.layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero{background:#fbf4e9}
+.frame{position:absolute;left:var(--fl);top:var(--ft);width:calc(1440 * var(--s));height:calc(900 * var(--s));transform-origin:center;will-change:transform}
+.plate,.water{position:absolute;display:block;height:auto}
+.hero .plate,.water{width:102.78%;left:-.14%;top:-5.22%}
+.water{aspect-ratio:1168/784;opacity:0;object-fit:cover}
+.wordmark{position:absolute;left:50%;top:var(--mark-top,10%);transform:translateX(-50%);font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--mark);font-size:var(--mark-size,20vw)}
+.ingredients{z-index:1}
+.chip{position:absolute;width:0;top:var(--y,0px);left:var(--x,0px);text-align:center}
+.chip-position{width:calc(2.3 * var(--chip));transform:translate(-50%,calc(-.5 * var(--chip)))}
+.chip-move{opacity:0;transform:scale(.7);transform-origin:50% calc(var(--chip) / 2);transition:opacity .5s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.3,0,.15,1)}
+.ingredients.on .chip-move{opacity:1;transform:none}
+.disc{display:block;width:var(--d);height:var(--d);padding:calc(.04 * var(--d));border:1px solid rgba(42,33,24,.18);border-radius:50%;background:var(--bg)}
+.chip .disc{--d:var(--chip);margin:auto}
+.disc i{display:block;width:100%;height:100%;border-radius:50%;background-image:var(--sheet);background-position:var(--photo);background-size:204.8% 204.8%;background-repeat:no-repeat}
+.chip h2{margin-top:calc(.2 * var(--chip));font-size:var(--cn);font-weight:500;line-height:1.15;white-space:nowrap}
+.chip p{margin-top:.12em;font-size:var(--cs);line-height:1.3;color:var(--sub);text-wrap:balance}
+.benefits{z-index:2;background:var(--bg3);transform:translateY(100%);will-change:transform}
+.rows{position:absolute;left:var(--rows-left);right:var(--rows-right,24px);top:50%;transform:translateY(-44%);display:grid;gap:var(--rg);opacity:0;will-change:opacity}
+.benefit{min-width:0;display:flex;align-items:center;gap:calc(.28 * var(--rt));opacity:0;transform:translateX(60px);transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform 1s cubic-bezier(.3,0,.05,1)}
+.benefit:nth-child(2){transition-delay:.12s}.benefit:nth-child(3){transition-delay:.24s}
+.benefits.on .benefit{opacity:1;transform:none}
+.benefit .disc{--d:var(--rt);flex:0 0 var(--rt);background:var(--bg3);border-color:rgba(42,33,24,.16)}
+.benefit h3{font:500 var(--rh)/1.2 "Playfair Display",Georgia,serif}
+.benefit p{max-width:var(--rw);margin-top:.25em;color:var(--sub);font-size:var(--rp);line-height:1.45}
+.closing{z-index:3;background:var(--dark);transform:translateY(100%);will-change:transform}
+.closing .plate{width:100%;left:0;top:-3.75%}
+.cta{position:absolute;top:var(--cta-top);left:0;right:0;text-align:center;color:var(--light);padding-inline:12px}
+.cta h2{font:400 var(--th)/1.3 "Playfair Display",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.discover{display:inline-block;padding:.7em 2.2em;border:1px solid rgba(246,238,226,.7);border-radius:999px;margin-top:var(--tb);font-size:var(--tf);letter-spacing:.04em;color:var(--light);opacity:0;transform:translateY(18px);transition:opacity .9s ease .15s,transform 1s cubic-bezier(.22,1,.36,1) .15s,background .3s,color .3s}
+.closing.on h2,.closing.on .discover{opacity:1;transform:none}
+.closing.on .discover{pointer-events:auto}
+.discover:hover{background:var(--light);color:var(--dark)}
+.jar{position:absolute;z-index:5;top:0;left:0;width:var(--jar-w,30vw);aspect-ratio:592/680;overflow:hidden;container-type:inline-size;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 18px 24px rgba(42,33,24,.18));will-change:transform}
+.jar img,.hand img{width:100%}
+.jar .raw{width:172.973%;position:absolute;left:-36.14865%;top:-23.2353%}
+.jar-brand{position:absolute;left:23.31%;top:39.12%;width:54.05%;height:10.88%;display:grid;place-items:center;color:#301c0c;isolation:isolate}
+.jar-brand::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--jar-source) 50% 38.53% / 320% 2381.4% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.jar-brand span{display:block;font:500 13.2cqw/.96 "Playfair Display",Georgia,serif;letter-spacing:.105em;padding-left:.105em;white-space:nowrap;transform:translateY(-.025em)}
+.hand{position:absolute;left:0;top:0;z-index:6;width:var(--hand-w,65vw);aspect-ratio:858/262;overflow:hidden;pointer-events:none;transform-origin:0 0;will-change:transform}
+.hand .raw{width:119.347%;position:absolute;left:0;top:-91.6031%}
+.intro .top-nav,.intro .wordmark,.intro .hero .frame,.intro .jar{opacity:0}
+.portrait .rows{top:var(--rows-top);transform:none}
+.portrait .top-nav{padding-inline:max(15px,calc(42 * var(--c)))}
+.portrait .chip p{padding-inline:3px}
+.short .cta h2{line-height:1.18}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" data-state="0">
+ <nav class="top-nav" aria-label="Main">
+  <a href="#home" data-target="0" aria-current="page">Home</a>
+  <a href="#products" data-target="1">Products</a>
+  <a href="#about" data-target="2">About</a>
+  <a href="#reviews" data-target="2">Reviews</a>
+  <a href="#contact" data-target="3">Contact</a>
+  <a href="shop.html">Shop</a>
+ </nav>
+ <section class="layer hero" id="home" aria-labelledby="wordmark">
+  <div class="frame">
+   <img class="plate" src="assets/river.webp" alt="" fetchpriority="high" draggable="false">
+   <video class="water" muted playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source src="assets/river-motion.mp4" type="video/mp4"></video>
+   <video class="water" muted playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source src="assets/river-motion.mp4" type="video/mp4"></video>
+  </div>
+  <h1 class="wordmark" id="wordmark">MELVO</h1>
+ </section>
+ <section class="layer ingredients" id="products" aria-label="Ingredients" inert>
+  <article class="chip" style="--sheet:var(--sheet-1);--photo:1.15% 1.15%"><div class="chip-position"><div class="chip-move">
+   <span class="disc" aria-hidden="true"><i></i></span><h2>Wild Acacia</h2><p>Floral &amp; light</p>
+  </div></div></article>
+  <article class="chip" style="--sheet:var(--sheet-1);--photo:98.85% 1.15%"><div class="chip-position"><div class="chip-move">
+   <span class="disc" aria-hidden="true"><i></i></span><h2>Lavender</h2><p>Calms and soothes</p>
+  </div></div></article>
+  <article class="chip" style="--sheet:var(--sheet-1);--photo:1.15% 98.85%"><div class="chip-position"><div class="chip-move">
+   <span class="disc" aria-hidden="true"><i></i></span><h2>Honeycomb</h2><p>Seals in the flavor</p>
+  </div></div></article>
+  <article class="chip" style="--sheet:var(--sheet-1);--photo:98.85% 98.85%"><div class="chip-position"><div class="chip-move">
+   <span class="disc" aria-hidden="true"><i></i></span><h2>Bee Pollen</h2><p>Protein &amp; Zinc</p>
+  </div></div></article>
+  <article class="chip" style="--sheet:var(--sheet-2);--photo:1.15% 1.15%"><div class="chip-position"><div class="chip-move">
+   <span class="disc" aria-hidden="true"><i></i></span><h2>Bee Resin</h2><p>Supports your defences</p>
+  </div></div></article>
+ </section>
+ <section class="layer benefits" id="about" aria-label="Benefits" inert>
+  <div class="rows">
+   <article class="benefit" style="--sheet:var(--sheet-2);--photo:98.85% 1.15%">
+    <span class="disc" aria-hidden="true"><i></i></span><div><h3>Clean Energy</h3><p>Natural sugars give steady energy that lasts all through the day.</p></div>
+   </article>
+   <article class="benefit" style="--sheet:var(--sheet-2);--photo:1.15% 98.85%">
+    <span class="disc" aria-hidden="true"><i></i></span><div><h3>Soothes Throat</h3><p>One warm spoonful coats and calms a dry, tired throat.</p></div>
+   </article>
+   <article class="benefit" style="--sheet:var(--sheet-2);--photo:98.85% 98.85%">
+    <span class="disc" aria-hidden="true"><i></i></span><div><h3>Raw &amp; Unfiltered</h3><p>Never heated or filtered, so each enzyme and pollen grain is kept.</p></div>
+   </article>
+  </div>
+ </section>
+ <section class="layer closing" id="contact" aria-labelledby="closing-title" inert>
+  <div class="frame"><img class="plate" src="assets/apiary.webp" alt="" draggable="false"></div>
+  <div class="cta">
+   <h2 id="closing-title">From the hive,<br>straight to you.</h2>
+   <a class="discover" href="shop.html">Shop Raw Honey</a>
+  </div>
+ </section>
+ <div class="jar">
+  <img class="raw" src="assets/honey-jar.webp" crossorigin="anonymous" alt="MELVO Raw Honey in a clear glass jar with a wooden lid" draggable="false">
+  <div class="jar-brand" aria-hidden="true"><span>MELVO</span></div>
+ </div>
+ <div class="hand" aria-hidden="true"><img class="raw" src="assets/hand.webp" crossorigin="anonymous" alt="" draggable="false"></div>
+</main>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const stage = $("#stage");
+const nav = $(".top-nav");
+const hero = $(".hero");
+const heroFrame = $(".hero .frame");
+const wordmark = $(".wordmark");
+const jar = $(".jar");
+const hand = $(".hand");
+const chips = $$(".chip");
+const rows = $(".rows");
+const panels = [hero, $(".ingredients"), $(".benefits"), $(".closing")];
+const videos = $$(".water");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const JAR_R = 680 / 592;
+const HAND_R = 262 / 858;
+let current = 0;
+let layout = null;
+let lockUntil = 0;
+let introStarted = false;
+let frameID = 0;
+let switchID = 0;
+let sceneRun = 0;
+
+function cubic(x1, y1, x2, y2) {
+  const sample = (p, a, b) => ((1 - 3 * b + 3 * a) * p + (3 * b - 6 * a)) * p * p + 3 * a * p;
+  return x => {
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 15; i++) {
+      const mid = (lo + hi) / 2;
+      if (sample(mid, x1, x2) < x) lo = mid;
+      else hi = mid;
+    }
+    return sample((lo + hi) / 2, y1, y2);
+  };
+}
+const EJ = cubic(.3, 0, .05, 1);
+const EP = cubic(.3, 0, .15, 1);
+const EF = cubic(.25, .1, .25, 1);
+const EY = cubic(.5, 0, .1, 1);
+const EI = cubic(.5, 0, 0, 1);
+
+const values = { jar:[0,0,0],hero:1,bene:0,handOut:0,rows:0,scene:0,intro:0 };
+const tweens = new Map();
+function target(name, to, duration, ease = EP, delay = 0, now = performance.now()) {
+  const from = values[name];
+  const list = Array.isArray(to)
+    ? to.map((value, index) => ({
+        from:from[index], to:value,
+        duration:Array.isArray(duration) ? duration[index] : duration,
+        ease:Array.isArray(ease) ? ease[index] : ease
+      }))
+    : [{from,to,duration,ease}];
+  tweens.set(name,{ start:now + delay,list, array:Array.isArray(to) });
+}
+
+function interpolate(now) {
+  for (const [name, tween] of tweens) {
+    if (now < tween.start) continue;
+    let done = true;
+    const result = tween.list.map(axis => {
+      const progress = Math.min(1, (now - tween.start) / axis.duration);
+      if (progress < 1) done = false;
+      return progress >= 1 ? axis.to : axis.from + (axis.to - axis.from) * axis.ease(progress);
+    });
+    values[name] = tween.array ? result : result[0];
+    if (done) tweens.delete(name);
+  }
+}
+
+function paint() {
+  if (!layout) return;
+  const { height, W, hw, hx, ht } = layout;
+  const [x,y,w] = values.jar;
+  const translate = (tx,ty) => `translate3d(${tx}px,${ty}px,0)`;
+  hero.style.opacity = values.hero;
+  heroFrame.style.transform = translate(0,values.intro) + ` scale(${1 + (1 - values.hero) * .06})`;
+  jar.style.transform = translate(x - W / 2, y - W * JAR_R + values.intro) + ` scale(${w / W})`;
+  hand.style.transform = translate(hx - values.handOut * (hx + 1.05 * hw), ht + (1 - values.bene) * height);
+  panels[2].style.transform = `translateY(${(1 - values.bene) * 100}%)`;
+  panels[3].style.transform = `translateY(${(1 - values.scene) * 100}%)`;
+  rows.style.opacity = values.rows;
+  nav.classList.toggle("light",values.scene > .96);
+  hand.style.visibility = values.bene > .001 && values.handOut < .999 ? "visible" : "hidden";
+  if (current !== 0 && values.hero < .01 && videoRunning) stopWater();
+}
+
+function tick(now) {
+  frameID = 0;
+  interpolate(now);
+  paint();
+  if (tweens.size) frameID = requestAnimationFrame(tick);
+}
+function draw() {
+  if (!frameID) frameID = requestAnimationFrame(tick);
+}
+
+function setSize(name, value) { stage.style.setProperty("--" + name, value + "px"); }
+function computeLayout() {
+  const width = innerWidth;
+  const height = stage.clientHeight;
+  const portrait = width / height < .9;
+  const s = Math.max(width / 1440, height / 900);
+  const c = Math.min(width / 1440, height / 900);
+  const fl = (width - 1440*s)/2, ft = (height - 900*s)/2;
+  const ul = (width - 1440*c)/2, ut = (height - 900*c)/2;
+  const F = (x,y,w) => [fl + x*s,ft + y*s,w*s];
+  const U = (x,y,w) => [ul + x*c,ut + y*c,w*c];
+  setSize("s",s); setSize("c",c); setSize("fl",fl); setSize("ft",ft);
+  stage.classList.toggle("portrait",portrait);
+  stage.classList.toggle("short",height < 420 && !portrait);
+  const navBottom = nav.getBoundingClientRect().bottom;
+  let K0 = F(720,490,290), K1 = U(720,1012,466), K2 = U(465,640,300), K4 = F(720,697,183);
+  let hw, hx;
+  const chip = portrait ? Math.min(Math.max(58,.17*width),96) : Math.max(44,116*c);
+  const cn = portrait ? Math.min(Math.max(12,.034*width),17) : Math.max(12,21*c);
+  const cs = portrait ? Math.min(Math.max(11,.029*width),15) : Math.max(11,17.5*c);
+  setSize("chip",chip); setSize("cn",cn); setSize("cs",cs);
+  if (portrait) {
+    K0[2] = Math.min(K0[2],.48*width);
+    const top = Math.max(64,.06*height) + chip/2 + 8;
+    const row2 = top + chip + Math.max(84,.10*height);
+    const centres = [[.25,row2],[.20,top + .35*chip],[.50,top],[.80,top + .35*chip],[.75,row2]];
+    let labelsBottom = 0;
+    centres.forEach(([x,y],i) => {
+      const cy = y + .55*chip;
+      chips[i].style.setProperty("--x",x*width + "px");
+      chips[i].style.setProperty("--y",cy + "px");
+      labelsBottom = Math.max(labelsBottom,cy - chip/2 + chips[i].querySelector(".chip-position").offsetHeight);
+    });
+    const w = Math.min(.72*width,.42*height);
+    K1 = [width/2,Math.max(height + .16*w*JAR_R,labelsBottom + 10 + w*JAR_R),w];
+    K2 = [width/2,.80*height,Math.min(.40*width,.22*height)];
+    hw = K2[2]*3.2;
+    hx = K2[0] - .63*hw;
+    const inset = Math.max(18,.06*width);
+    setSize("rows-left",inset); setSize("rows-right",inset);
+    setSize("rows-top",Math.max(64,.07*height) + 10);
+    setSize("rt",Math.min(Math.max(48,.13*width),76));
+    setSize("rh",Math.min(Math.max(15,.042*width),22));
+    setSize("rp",Math.min(Math.max(12,.033*width),16));
+    setSize("rg",Math.min(Math.max(12,.022*height),26));
+    setSize("rw",width);
+    setSize("th",Math.min(Math.max(16,.052*width),34));
+    setSize("tf",14); setSize("tb",20);
+    setSize("cta-top",Math.max(84,.13*height));
+  } else {
+    const kx = Math.max(c,.96*width/1440);
+    const dy = Math.max(0,navBottom + 6 - (ut + 196*c - chip/2));
+    [[230,421],[454,268],[720,196],[988,278],[1212,439]].forEach(([x,y],i) => {
+      chips[i].style.setProperty("--x",(width/2 + (x-720)*kx) + "px");
+      chips[i].style.setProperty("--y",(ut + y*c + dy) + "px");
+    });
+    K1[1] += dy;
+    hw = K2[2]*3.05;
+    hx = Math.min(0,K2[0] - .56*hw);
+    K2[0] = hx + .63*hw;
+    const rt = Math.max(48,96*c);
+    const text = Math.max(200,330*c);
+    const inset = Math.max(12,42*c);
+    setSize("rows-left",Math.min(ul + 915*c,width - inset - rt*1.28 - Math.min(text,width*.34)));
+    setSize("rows-right",inset);
+    setSize("rt",rt); setSize("rh",Math.max(14,25*c)); setSize("rp",Math.max(11,16.5*c));
+    setSize("rg",Math.max(14,40*c)); setSize("rw",text);
+    setSize("th",Math.max(17,34*c)); setSize("tf",Math.max(12,16*c)); setSize("tb",Math.max(16,30*c));
+    setSize("cta-top",Math.max(navBottom + 12,ut + 150*c));
+  }
+  const heightOfJar = K0[2]*JAR_R;
+  // Account for the open palm's transparent upper margin so it meets the jar base.
+  const ht = K2[1] + .13*K2[2]*JAR_R - .30*(hw*HAND_R) - .06*K2[2];
+  const W = Math.max(K0[2],K1[2],K2[2],K4[2]);
+  setSize("jar-w",W); setSize("hand-w",hw);
+  setSize("mark-size",100);
+  const range = document.createRange();
+  range.selectNodeContents(wordmark);
+  const targetWidth = portrait ? .9*width : Math.min(960*s,.9*width);
+  const markSize = 100*targetWidth/Math.max(1,range.getBoundingClientRect().width);
+  setSize("mark-size",markSize);
+  const capTop = Math.max(navBottom + 12, K0[1] - .75*heightOfJar - .354*markSize);
+  setSize("mark-top",capTop - .2*markSize);
+  layout = {width,height,keys:[K0,K1,K2,K4],W,hw,hx,ht};
+}
+
+function setClasses(state) {
+  for (let i = 1; i < panels.length; i++) panels[i].classList.toggle("on", i === state);
+}
+function updateAccessibility(state, chosen) {
+  if (panels.some((panel,i) => i !== state && panel.contains(document.activeElement))) {
+    nav.querySelector(`[data-target="${state}"]`)?.focus({preventScroll:true});
+  }
+  panels.forEach((panel,i) => { panel.inert = i !== state; });
+  let active = chosen && nav.contains(chosen) ? chosen : nav.querySelector(`[data-target="${state}"]`);
+  nav.querySelectorAll("a").forEach(link => {
+    if (link === active) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  });
+}
+function snap(state) {
+  tweens.clear();
+  Object.assign(values, {jar:layout.keys[state].slice(),hero:state === 0 ? 1 : 0,
+    bene:state >= 2 ? 1 : 0, rows:state === 2 ? 1 : 0,
+    handOut:state === 3 ? 1 : 0,scene:state === 3 ? 1 : 0,intro:0});
+  setClasses(state);
+  paint();
+}
+
+function go(n, instant = false, chosen = null) {
+  if (!Number.isInteger(n) || n < 0 || n >= panels.length || !layout) return false;
+  if (n === current && !instant) return false;
+  const from = current;
+  current = n;
+  const now = performance.now();
+  interpolate(now);
+  const run = ++sceneRun;
+  clearTimeout(switchID);
+  stage.dataset.state = String(n);
+  updateAccessibility(n,chosen);
+  if (instant || motion.matches) {
+    snap(n);
+    lockUntil = 0;
+    if (n === 0 && introStarted) startWater();
+    return true;
+  }
+  lockUntil = now + 1000;
+  setClasses(-1);
+  if (values.intro > 0) target("intro",0,350,EP,0,now);
+  const jarDuration = n === 3 && from === 2 ? [700,1600,1600] : 1150;
+  const jarEase = Array.isArray(jarDuration) ? [EJ,EY,EJ] : EJ;
+  target("jar",layout.keys[n],jarDuration,jarEase,0,now);
+  target("hero",n === 0 ? 1 : 0,700,EP,0,now);
+  target("bene",n === 3 ? values.bene : n === 2 ? 1 : 0,650,EP,0,now);
+  target("rows",n === 2 ? 1 : 0,n === 2 ? 500 : 400,EF,n === 2 && from === 3 ? 300 : 0,now);
+  target("handOut",n === 3 ? 1 : 0,n === 3 ? 600 : 650,EP,n === 2 && from === 3 ? 150 : 0,now);
+  target("scene",n === 3 ? 1 : 0,650,EP,n === 3 ? 350 : 0,now);
+  const delay = n === 1 ? (from < n ? 1000 : 600) : n === 2 ? (from < n ? 550 : 350) : 1350;
+  if (n > 0) switchID = setTimeout(() => { if (sceneRun === run) setClasses(n); },delay);
+  if (n === 0 && introStarted) startWater();
+  draw();
+  return true;
+}
+window.melvo = {go, get state() { return current; }};
+
+let videoRunning = false;
+let waterEpoch = 0;
+let waterTimer = 0;
+let activeVideo = 0;
+let blendingWater = false;
+function stopWater() {
+  ++waterEpoch;
+  clearTimeout(waterTimer);
+  videoRunning = false;
+  blendingWater = false;
+  for (const video of videos) {
+    video.pause();
+    video.style.transition = "none";
+    video.style.opacity = "0";
+  }
+}
+
+function startWater() {
+  if (motion.matches || videoRunning) return;
+  videoRunning = true;
+  const epoch = ++waterEpoch;
+  activeVideo = 0;
+  const first = videos[0];
+  first.style.zIndex = 1;
+  first.style.transition = "none";
+  first.currentTime = 0;
+  first.play().then(() => {
+    if (waterEpoch !== epoch) return;
+    first.style.opacity = "1";
+    stage.dataset.water = "playing";
+  }).catch(() => { if (waterEpoch === epoch) { videoRunning = false; stage.dataset.water = "still"; } });
+}
+async function crossfadeWater(index) {
+  if (!videoRunning || blendingWater || index !== activeVideo) return;
+  const old = videos[index], next = videos[1-index];
+  if (!Number.isFinite(old.duration) || old.currentTime < old.duration - .6) return;
+  const epoch = waterEpoch;
+  blendingWater = true;
+  old.style.zIndex = 1;
+  next.style.zIndex = 2;
+  next.style.transition = "none";
+  next.style.opacity = "0";
+  next.currentTime = 0;
+  try { await next.play(); } catch { if (waterEpoch === epoch) blendingWater = false; return; }
+  if (waterEpoch !== epoch) return;
+  requestAnimationFrame(() => {
+    if (waterEpoch !== epoch) return;
+    next.style.transition = "opacity 600ms linear";
+    next.style.opacity = "1";
+    waterTimer = setTimeout(() => {
+      if (waterEpoch !== epoch) return;
+      old.pause();
+      old.style.opacity = "0";
+      activeVideo = 1-index;
+      blendingWater = false;
+      stage.dataset.water = "crossfade";
+    },600);
+  });
+}
+videos.forEach((video,index) => {
+  // Frame callbacks avoid starting the 600 ms overlap only after a coarse timeupdate.
+  if (video.requestVideoFrameCallback) {
+    const monitor = () => {
+      crossfadeWater(index);
+      video.requestVideoFrameCallback(monitor);
+    };
+    video.requestVideoFrameCallback(monitor);
+  } else video.addEventListener("timeupdate",() => crossfadeWater(index));
+});
+
+async function cleanCutout(element,[sx,sy,w,h],name) {
+  try {
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.src = element.src;
+    await image.decode();
+    const surface = document.createElement("canvas");
+    surface.width = w; surface.height = h;
+    const context = surface.getContext("2d",{willReadFrequently:true});
+    context.drawImage(image,sx,sy,w,h,0,0,w,h);
+    const pixels = context.getImageData(0,0,w,h);
+    const rgba = pixels.data;
+    let alpha = Uint8ClampedArray.from({length:w*h},(_,i) => rgba[4*i+3]);
+    for (let pass=0; pass<2; pass++) {
+      const result = new Uint8ClampedArray(alpha.length);
+      for (let i=0; i<alpha.length; i++) {
+        const x = i % w;
+        result[i] = Math.min(alpha[i],x ? alpha[i-1] : alpha[i],x < w-1 ? alpha[i+1] : alpha[i],
+          i >= w ? alpha[i-w] : alpha[i],i+w < alpha.length ? alpha[i+w] : alpha[i]);
+      }
+      alpha = result;
+    }
+    for (let i=0; i<alpha.length; i++) {
+      const x = i % w;
+      let sum = 4*alpha[i], weight = 4;
+      if (x) { sum += alpha[i-1]; weight++; }
+      if (x < w-1) { sum += alpha[i+1]; weight++; }
+      if (i >= w) { sum += alpha[i-w]; weight++; }
+      if (i+w < alpha.length) { sum += alpha[i+w]; weight++; }
+      rgba[4*i+3] = sum / weight;
+    }
+    context.putImageData(pixels,0,0);
+    const blob = await new Promise(resolve => surface.toBlob(resolve,"image/webp",.92));
+    if (!blob) throw Error("No cutout image");
+    const url = URL.createObjectURL(blob);
+    const ready = new Image();
+    ready.src = url;
+    await ready.decode();
+    element.src = url;
+    element.classList.remove("raw");
+    stage.dataset[name] = "clean";
+  } catch { stage.dataset[name] = "source"; }
+}
+
+function startIntro() {
+  if (introStarted) return;
+  introStarted = true;
+  clearTimeout(switchID);
+  computeLayout();
+  snap(current);
+  if (motion.matches || current !== 0) {
+    document.documentElement.classList.remove("intro");
+    lockUntil = 0;
+    return;
+  }
+  values.intro = .276*layout.height;
+  paint();
+  nav.animate([{opacity:0},{opacity:1}],{duration:350,easing:"ease-out"});
+  wordmark.animate([{opacity:0},{opacity:1}],{duration:450,delay:60,easing:"ease-out",fill:"backwards"});
+  document.documentElement.classList.remove("intro");
+  lockUntil = performance.now() + 1000;
+  target("intro",0,1600,EI);
+  startWater();
+  draw();
+}
+
+function step(delta) {
+  if (!introStarted || performance.now() < lockUntil) return;
+  go(Math.min(3,Math.max(0,current + delta)));
+}
+let lastWheel = -Infinity, previousDelta = 0, wheelTotal = 0, tookStep = false;
+window.addEventListener("wheel",event => {
+  if (event.ctrlKey) return;
+  event.preventDefault();
+  const now = performance.now();
+  const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1);
+  if (now - lastWheel > 160 || Math.abs(dy) > 1.6 * Math.abs(previousDelta) + 4) {
+    wheelTotal = 0;
+    tookStep = false;
+  }
+  lastWheel = now;
+  previousDelta = dy;
+  if (tookStep || now < lockUntil) { tookStep = true; return; }
+  wheelTotal += dy;
+  if (Math.abs(wheelTotal) > 24) {
+    tookStep = true;
+    step(Math.sign(wheelTotal));
+  }
+},{passive:false});
+let touch = null;
+stage.addEventListener("touchstart",event => {
+  const point = event.touches[0];
+  touch = event.touches.length === 1 ? [point.clientX,point.clientY] : null;
+},{passive:true});
+stage.addEventListener("touchmove",event => {
+  if (touch && event.touches.length === 1 && event.cancelable) event.preventDefault();
+},{passive:false});
+stage.addEventListener("touchcancel",() => { touch = null; });
+stage.addEventListener("touchend",event => {
+  const point = event.changedTouches[0];
+  if (!touch || !point) return;
+  const dy = touch[1] - point.clientY;
+  const dx = touch[0] - point.clientX;
+  touch = null;
+  if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) step(Math.sign(dy));
+},{passive:true});
+window.addEventListener("keydown",event => {
+  if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.key === " " && event.target.closest("a,button")) return;
+  if (["ArrowDown","PageDown"," ","ArrowUp","PageUp","Home","End"].includes(event.key)) {
+    event.preventDefault();
+    if (!introStarted) return;
+    if (event.key === "Home" || event.key === "End") go(event.key === "Home" ? 0 : 3);
+    else step(["ArrowDown","PageDown"," "].includes(event.key) ? 1 : -1);
+  }
+});
+stage.addEventListener("click",event => {
+  const link = event.target.closest("[data-target]");
+  if (!link) return;
+  event.preventDefault();
+  if (introStarted) go(Number(link.dataset.target),false,link);
+});
+
+function reflow() {
+  clearTimeout(switchID);
+  computeLayout();
+  snap(current);
+}
+window.addEventListener("resize",reflow);
+motion.addEventListener("change",() => {
+  if (motion.matches) stopWater();
+  reflow();
+  if (!motion.matches && current === 0 && introStarted) startWater();
+});
+computeLayout();
+snap(0);
+const timeout = setTimeout(startIntro,3500);
+Promise.allSettled([
+  document.fonts.ready,
+  $(".hero .plate").decode(),
+  cleanCutout($(".jar img"),[214,158,592,680],"jar"),
+  cleanCutout($(".hand img"),[0,240,858,262],"hand")
+]).then(() => {
+  clearTimeout(timeout);
+  if (!introStarted) startIntro();
+  else { computeLayout(); paint(); }
+});
+</script>
+</body>
+</html>

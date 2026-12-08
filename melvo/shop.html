@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf4ec">
+<title>Shop Raw Honey — MELVO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;family=Playfair+Display:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#faf4ec;--ink:#2a2118;--sub:#655143;--line:#ded2c3;--dark:#2b1f14;--serif:"Playfair Display",Georgia,serif;--jar-source:url("assets/honey-jar.webp")}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.48}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #8f5425;outline-offset:4px}
+.wrap{width:min(1312px,calc(100% - 88px));margin-inline:auto}
+.site-head{border-bottom:1px solid var(--line)}
+.head-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:72px;gap:12px}
+.story-link{justify-self:start;display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:14px}
+.story-link:hover{text-decoration:underline;text-underline-offset:4px}
+.brand{font:500 28px/1 var(--serif);letter-spacing:.16em;padding-left:.16em}
+.open-bag{justify-self:end;display:flex;align-items:center;gap:9px;min-height:44px;padding:0;border:0;background:none}
+.bag-count{display:grid;min-width:27px;height:27px;place-items:center;border:1px solid var(--line);padding:0 5px;border-radius:999px;font-size:12px}
+.product{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,6vw,100px);align-items:center;padding:clamp(26px,4vw,57px) 0 50px}
+.product-photo{position:relative;isolation:isolate;overflow:hidden;min-width:0;height:clamp(510px,48vw,675px);margin:0;background:#392111 url("assets/apiary.webp") center/cover no-repeat}
+.product-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 64%,rgba(29,16,7,.36))}
+.photo-caption{position:absolute;left:23px;bottom:20px;margin:0;color:#fff1df;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.jar{position:absolute;width:clamp(175px,17vw,250px);left:50%;bottom:24.8%;transform:translateX(-50%);aspect-ratio:592/680;overflow:hidden;container-type:inline-size;filter:drop-shadow(0 8px 14px #1710074d);transition:transform .35s ease,opacity .25s;pointer-events:none}
+.jar img{position:absolute;width:172.973%;max-width:none;left:-36.14865%;top:-23.2353%}
+.jar-brand{position:absolute;left:23.31%;top:39.12%;width:54.05%;height:10.88%;display:grid;place-items:center;color:#301c0c;isolation:isolate}
+.jar-brand::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--jar-source) 50% 38.53% / 320% 2381.4% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.jar-brand span{display:block;font:500 13.2cqw/.96 var(--serif);letter-spacing:.105em;padding-left:.105em;white-space:nowrap;transform:translateY(-.025em)}
+.jar-left,.jar-right{z-index:0;opacity:0;transform:translateX(-50%) scale(.77);transform-origin:bottom center}
+.jar-front{z-index:1}
+[data-pack="duo"] .jar-left{opacity:1;transform:translate(-74%,-4%) scale(.77)}
+[data-pack="duo"] .jar-front{transform:translateX(-32%) scale(.89)}
+[data-pack="trio"] .jar-left{opacity:1;transform:translate(-87%,-5%) scale(.57)}
+[data-pack="trio"] .jar-right{opacity:1;transform:translate(-13%,-5%) scale(.57)}
+[data-pack="trio"] .jar-front{transform:translateX(-50%) scale(.78)}
+.details{min-width:0;padding-block:13px}
+.details h1{margin:0;font:400 clamp(52px,6.4vw,101px)/.98 var(--serif);letter-spacing:-.065em}
+.description{margin:21px 0 26px;color:var(--sub);font-size:clamp(15px,1.35vw,18px);line-height:1.55;max-width:32ch}
+.price-line{display:flex;align-items:baseline;gap:16px;padding:0 0 20px;border-bottom:1px solid var(--line)}
+.price{font-size:27px;font-weight:500;line-height:1}
+.pack-count{font-size:14px;color:var(--sub)}
+.purchase{padding-top:20px}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend{padding:0;margin:0 0 11px;font-size:14px;font-weight:500}
+.pack-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.pack{position:relative;display:block;min-width:0;cursor:pointer}
+.pack input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;opacity:0}
+.pack-face{display:flex;min-height:79px;flex-direction:column;justify-content:center;gap:5px;padding:10px 12px;border:1px solid var(--line);background:#fffaf4}
+.pack strong{font-weight:500;font-size:16px}
+.pack small{color:var(--sub);font-size:12px}
+.pack input:checked+.pack-face{border-color:#765236;background:#f3e5d0;box-shadow:inset 0 0 0 1px #765236}
+.pack input:hover+.pack-face{border-color:#765236}
+.pack input:focus-visible+.pack-face{outline:2px solid #8f5425;outline-offset:3px}
+.purchase-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:11px;margin-top:18px}
+.stepper{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;min-height:52px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.stepper button{align-self:stretch;min-width:32px;min-height:32px;border:0;background:transparent;font-size:17px}
+.stepper button:hover:not(:disabled){background:#f1e3d2}
+.primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 15px;border:1px solid var(--dark);background:var(--dark);color:#fff4e6;font-weight:500}
+.primary:hover:not(:disabled){background:#4b3120;border-color:#4b3120}
+.note{margin:12px 0 0;color:var(--sub);font-size:12px;line-height:1.5}
+dialog{position:fixed;inset:0 0 0 auto;width:min(460px,100%);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;background:var(--paper);color:var(--ink);border:0}
+dialog::backdrop{background:#23170d85}
+dialog[open]{animation:enter .24s ease-out}
+@keyframes enter{from{transform:translateX(100%)}to{transform:none}}
+.bag-shell{display:flex;min-height:100%;flex-direction:column;padding:24px clamp(18px,5vw,30px)}
+.bag-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bag-head h2{margin:0;font:400 32px/1.15 var(--serif)}
+.close-bag{display:grid;place-items:center;flex:0 0 44px;height:44px;font-size:25px;border:0;background:none}
+.bag-body{flex:1;padding:8px 0 20px}
+.bag-item{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.bag-item h3{margin:0;font-size:16px;font-weight:500}
+.bag-item p{margin:5px 0;color:var(--sub);font-size:13px}
+.bag-item .stepper{width:105px;min-height:37px;margin-top:6px}
+.bag-item .stepper button{min-height:35px}
+.remove{justify-self:end;align-self:end;min-height:32px;padding:0;border:0;background:none;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.item-total{justify-self:end}
+.subtotal{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px;font-size:17px;font-weight:500}
+.bag-foot .primary{width:100%}
+.summary-head{margin:16px 0 2px;font-size:15px;font-weight:500}
+.empty{padding:9px 0;color:var(--sub)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+@media(max-width:875px){
+ .wrap{width:calc(100% - 44px)}
+ .product{gap:25px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .product-photo{height:480px}
+}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 32px)}
+ .head-inner{min-height:62px;gap:6px}
+ .story-link{font-size:13px;gap:5px}
+ .brand{font-size:23px}
+ .open-bag{font-size:13px}
+ .bag-count{min-width:23px;height:23px}
+ .product{display:flex;flex-direction:column;align-items:stretch;gap:23px;padding-top:16px}
+ .product-photo{height:clamp(302px,90vw,420px)}
+ .jar{width:clamp(110px,33vw,175px)}
+ .photo-caption{left:13px;bottom:13px;font-size:10px}
+ .details{padding-top:0}
+ .details h1{font-size:clamp(48px,13vw,72px)}
+ .description{margin:14px 0 18px}
+ .pack-face{padding-inline:9px;min-height:70px}
+ .purchase-row{grid-template-columns:103px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner wrap">
+    <a href="index.html" class="story-link"><span aria-hidden="true">←</span> The story</a>
+    <a href="index.html" class="brand" aria-label="MELVO home">MELVO</a>
+    <button class="open-bag" type="button" aria-haspopup="dialog" aria-controls="bag">Bag <span class="bag-count">0</span></button>
+  </div>
+</header>
+<main class="product wrap">
+  <figure class="product-photo" data-pack="single" aria-label="One jar of MELVO Raw Honey on a wooden pedestal">
+    <div class="jar jar-left" aria-hidden="true"><img src="assets/honey-jar.webp" alt=""><div class="jar-brand"><span>MELVO</span></div></div>
+    <div class="jar jar-right" aria-hidden="true"><img src="assets/honey-jar.webp" alt=""><div class="jar-brand"><span>MELVO</span></div></div>
+    <div class="jar jar-front" aria-hidden="true"><img src="assets/honey-jar.webp" alt=""><div class="jar-brand"><span>MELVO</span></div></div>
+    <figcaption class="photo-caption">MELVO Raw Honey</figcaption>
+  </figure>
+  <section class="details" aria-labelledby="product-name">
+    <h1 id="product-name">Raw Honey</h1>
+    <p class="description">Raw, unfiltered honey with a delicate floral taste. Spoon it over warm toast or stir it into tea.</p>
+    <div class="price-line" aria-live="polite"><span class="price">£12.00</span><span class="pack-count">1 jar</span></div>
+    <form class="purchase">
+      <fieldset>
+        <legend>Choose your pack</legend>
+        <div class="pack-options">
+          <label class="pack"><input type="radio" name="pack" value="single" checked><span class="pack-face"><strong>Single</strong><small>1 jar</small></span></label>
+          <label class="pack"><input type="radio" name="pack" value="duo"><span class="pack-face"><strong>Duo</strong><small>2 jars</small></span></label>
+          <label class="pack"><input type="radio" name="pack" value="trio"><span class="pack-face"><strong>Trio</strong><small>3 jars</small></span></label>
+        </div>
+      </fieldset>
+      <div class="purchase-row">
+        <div class="stepper" role="group" aria-label="Quantity of selected pack">
+          <button type="button" data-quantity="-1" aria-label="Decrease quantity" disabled>−</button>
+          <output id="quantity" aria-label="Quantity">1</output>
+          <button type="button" data-quantity="1" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="primary add" type="submit">Add to bag <span class="sr-only">for the selected quantity</span></button>
+      </div>
+      <p class="note">Demo pricing. Checkout is a preview.</p>
+    </form>
+  </section>
+</main>
+<div class="sr-only" role="status" id="status"></div>
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="bag-shell">
+    <header class="bag-head"><h2 id="bag-title">Your bag</h2><button class="close-bag" type="button" aria-label="Close bag" autofocus>×</button></header>
+    <div class="bag-body"></div>
+    <footer class="bag-foot">
+      <p class="subtotal"><span>Subtotal</span><span id="subtotal">£0.00</span></p>
+      <button class="primary" id="bag-next" type="button">Checkout preview</button>
+    </footer>
+  </div>
+</dialog>
+<script>
+"use strict";
+const packs = {
+  single:{name:"Single",jars:1,price:1200},
+  duo:{name:"Duo",jars:2,price:2200},
+  trio:{name:"Trio",jars:3,price:3000}
+};
+const money = new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"});
+const format = pence => money.format(pence/100);
+const key = "melvo-tasting-bag-v1";
+const max = 99;
+const $ = selector => document.querySelector(selector);
+const form = $(".purchase");
+const photo = $(".product-photo");
+const bag = $("#bag");
+const bagBody = $(".bag-body");
+const bagNext = $("#bag-next");
+let packID = "single";
+let quantity = 1;
+let checkout = false;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch {}
+const cart = Object.fromEntries(Object.keys(packs).map(id => [id,
+  Number.isInteger(saved[id]) ? Math.max(0,Math.min(max,saved[id])) : 0]));
+
+function updateProduct() {
+  const pack = packs[packID];
+  const count = pack.jars === 1 ? "1 jar" : pack.jars + " jars";
+  photo.dataset.pack = packID;
+  photo.setAttribute("aria-label",count + " of MELVO Raw Honey on a wooden pedestal");
+  $(".price").textContent = format(pack.price);
+  $(".pack-count").textContent = count;
+  $("#quantity").textContent = quantity;
+  $('[data-quantity="-1"]').disabled = quantity === 1;
+  $('[data-quantity="1"]').disabled = quantity === max;
+}
+
+function updateBag() {
+  const entries = Object.entries(packs).filter(([id]) => cart[id] > 0);
+  const count = entries.reduce((total,[id]) => total + cart[id],0);
+  const subtotal = entries.reduce((total,[id,pack]) => total + cart[id]*pack.price,0);
+  if (!count) checkout = false;
+  $(".bag-count").textContent = count;
+  $(".open-bag").setAttribute("aria-label",count + (count === 1 ? " pack in your bag" : " packs in your bag"));
+  $("#bag-title").textContent = checkout ? "Checkout preview" : "Your bag";
+  $("#subtotal").textContent = format(subtotal);
+  $(".bag-foot").hidden = !count;
+  bagNext.textContent = checkout ? "Back to bag" : "Checkout preview";
+  bagBody.innerHTML = !count ? '<p class="empty">Your bag is empty.</p>' :
+    (checkout ? '<h3 class="summary-head">Order summary</h3>' : '') +
+    entries.map(([id,pack]) => `<article class="bag-item">
+      <div><h3>MELVO Raw Honey · ${pack.name}</h3><p>${pack.jars} ${pack.jars === 1 ? "jar" : "jars"} per pack</p></div>
+      <strong class="item-total">${format(cart[id]*pack.price)}</strong>
+      ${checkout ? `<p>Quantity: ${cart[id]}</p>` :
+        `<div class="stepper" role="group" aria-label="${pack.name} quantity">
+          <button type="button" data-item="${id}" data-delta="-1" aria-label="Decrease ${pack.name} quantity">−</button>
+          <output aria-label="${pack.name} quantity">${cart[id]}</output>
+          <button type="button" data-item="${id}" data-delta="1" aria-label="Increase ${pack.name} quantity"${cart[id] === max ? " disabled" : ""}>+</button>
+        </div>
+        <button type="button" class="remove" data-item="${id}" data-delta="0" aria-label="Remove ${pack.name}">Remove</button>`}
+      </article>`).join("") +
+    (checkout ? '<p class="note">This is a concept store. Shipping and payment are not connected.</p>' : '');
+}
+
+function save() {
+  try { localStorage.setItem(key,JSON.stringify(cart)); } catch {}
+  updateBag();
+}
+function showBag() {
+  checkout = false;
+  updateBag();
+  if (!bag.open) bag.showModal();
+}
+
+form.addEventListener("change",event => {
+  if (event.target.name !== "pack" || !Object.hasOwn(packs,event.target.value)) return;
+  packID = event.target.value;
+  updateProduct();
+});
+form.addEventListener("click",event => {
+  const control = event.target.closest("[data-quantity]");
+  if (!control) return;
+  quantity = Math.max(1,Math.min(max,quantity + Number(control.dataset.quantity)));
+  updateProduct();
+});
+form.addEventListener("submit",event => {
+  event.preventDefault();
+  const before = cart[packID];
+  cart[packID] = Math.min(max,before + quantity);
+  save();
+  showBag();
+  const added = cart[packID] - before;
+  $("#status").textContent = added ? added + (added === 1 ? " pack added" : " packs added") + " to your bag." : "This pack has reached the bag limit.";
+});
+$(".open-bag").addEventListener("click",showBag);
+$(".close-bag").addEventListener("click",() => bag.close());
+bag.addEventListener("click",event => {
+  if (event.target === bag) bag.close();
+});
+bagBody.addEventListener("click",event => {
+  const control = event.target.closest("[data-item]");
+  if (!control || !Object.hasOwn(packs,control.dataset.item)) return;
+  const id = control.dataset.item;
+  const delta = Number(control.dataset.delta);
+  cart[id] = delta === 0 ? 0 : Math.max(0,Math.min(max,cart[id]+delta));
+  save();
+  const next = bagBody.querySelector(`[data-item="${id}"][data-delta="${delta}"]:not([disabled])`) ||
+    bagBody.querySelector("[data-item]") || $(".close-bag");
+  next.focus();
+});
+bagNext.addEventListener("click",() => {
+  checkout = !checkout;
+  updateBag();
+});
+updateProduct();
+updateBag();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solmira 3D 画廊演示 | Peninsula Studio</title>
+<meta name="description" content="观看 Solmira 的小红书演示，或进入 3D 画廊，浏览柑橘主题画作。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../cases/case.css">
+<style>
+main { display: grid; grid-template-columns: 1fr min(40%, 360px); align-items: start; gap: clamp(24px, 5vw, 64px); padding: 36px 0 60px; }
+h1 { margin: 12px 0 22px; font-size: clamp(36px, 6vw, 72px); line-height: 1.12; }
+.description { max-width: 520px; color: #ced7ce; }
+video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #0c110e; border-radius: 10px; }
+@media (max-width: 660px) { main { grid-template-columns: 1fr; padding-top: 16px; } video { max-width: 390px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+<a class="brand" href="../#work">Peninsula Studio</a>
+<nav aria-label="作品集 / Portfolio"><a href="../#work">返回作品集</a><a href="../en/#work" lang="en-GB">Back to portfolio</a></nav>
+</header>
+<main>
+<div>
+<p class="eyebrow">Citrus Season</p>
+<h1>Solmira 3D 画廊</h1>
+<p class="description">这支小红书演示记录了如何在展厅中浏览柑橘主题画作、切换作品列表，以及点开作品选择纸张和画框。</p>
+<p class="description" lang="en-GB">Walk through the Citrus Season exhibition, switch to the list of prints or open a print to explore its paper and frame options.</p>
+<a class="button" href="./">进入 3D 画廊 / Open the gallery →</a>
+</div>
+<video controls playsinline preload="metadata" poster="xiaohongshu-poster.jpg" aria-label="Solmira 小红书画廊演示">
+<source src="xiaohongshu-demo.mp4" type="video/mp4">
+<p><a href="xiaohongshu-demo.mp4">观看画廊演示 / Watch the walkthrough</a></p>
+</video>
+</main>
+</div>
+</body>
+</html>
